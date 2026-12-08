@@ -3,7 +3,7 @@ FILE : package.dtd
 
 CREATED : 2022
 
-LAST MODIFIED : 2022
+LAST MODIFIED : 2026
 
 AUTHOR : Agricultural Models Exchange Initiative
 
@@ -14,13 +14,12 @@ DESCRIPTION : This document contains a DTD corresponding to a Crop2ML package. T
 COPYRIGHT : (2022).
 -->
 
-<!ELEMENT Package (Authors,Encoders,Features, Doc?,Transformation,Dependencies?,Data*, DOI)>
+<!ELEMENT Package (Authors,Encoders,Features, Doc?,Transformation,Dependencies?,Data*, DOI?)>
 <!ATTLIST Package
   name CDATA #REQUIRED
   version CDATA #IMPLIED
   license CDATA #REQUIRED
   crop2mlVersion CDATA #REQUIRED
-  DOI #REQUIRED
 >
 <!ELEMENT Authors (FirstAndLastName, Institution?, Email?)>
 <!ATTLIST Authors>
@@ -50,6 +49,9 @@ COPYRIGHT : (2022).
 <!ATTLIST SourceRepository  
           src CDATA #REQUIRED>
 
+<!ELEMENT DOI (#PCDATA)>   <!-- Digital Object Identifier of the package, e.g. 10.5281/zenodo.1234567 -->
+<!ATTLIST DOI>
+
 <!ELEMENT Doc (file*)>
 <!ATTLIST Doc>
 <!ELEMENT file (#PCDATA)>
@@ -73,7 +75,10 @@ COPYRIGHT : (2022).
 
 <!ELEMENT Transformation (Languages, Platforms)>
 <!ATTLIST Transformation path CDATA #REQUIRED>
-<!ELEMENT Languages (pyx?,py?, cs?, java?, f90?, cpp?, r?)>
+<!-- Order free: a package declares the languages it was transformed to, in any
+     order. A fixed sequence made every reordering invalid without expressing
+     anything, since the order of transformations carries no meaning. -->
+<!ELEMENT Languages (pyx | py | cs | java | f90 | cpp | cpp2 | r)*>
 <!ATTLIST Languages>
 <!ELEMENT pyx EMPTY>
 <!ATTLIST pyx>
@@ -87,13 +92,16 @@ COPYRIGHT : (2022).
 <!ATTLIST f90>
 <!ELEMENT cpp EMPTY>
 <!ATTLIST cpp>
+<!ELEMENT cpp2 EMPTY>
+<!ATTLIST cpp2>
 <!ELEMENT r EMPTY>
 <!ATTLIST r>
 
-<!ELEMENT Platforms (openalea?,bioma?, simplace?, record?, dssat?, apsim?, stics?, sirius?)>
+<!-- Order free, as for Languages. -->
+<!ELEMENT Platforms (openalea | bioma | simplace | record | dssat | apsim | stics | sirius | ecrops | odin)*>
 <!ATTLIST Platforms>
 <!ELEMENT openalea EMPTY>
-<!ATTLIST Openalea>
+<!ATTLIST openalea>
 <!ELEMENT bioma EMPTY>
 <!ATTLIST bioma>
 <!ELEMENT simplace EMPTY>
@@ -108,3 +116,7 @@ COPYRIGHT : (2022).
 <!ATTLIST stics>
 <!ELEMENT sirius EMPTY>
 <!ATTLIST sirius>
+<!ELEMENT ecrops EMPTY>
+<!ATTLIST ecrops>
+<!ELEMENT odin EMPTY>
+<!ATTLIST odin>

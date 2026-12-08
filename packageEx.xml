@@ -39,7 +39,7 @@
             <dssat />
             <apsim/>
             <stics />
-            <siriusquality />            
+            <sirius />            
         </Platforms>
     </Transformation>
 </Package>
