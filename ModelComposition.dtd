@@ -3,7 +3,7 @@ FILE : ModelComposition.dtd
 
 CREATED : 2018
 
-LAST MODIFIED : 2020
+LAST MODIFIED : 2026
 
 AUTHOR : Agricultural Models Exchange Initiative
 
@@ -15,12 +15,22 @@ DESCRIPTION : This document contains a DTD corresponding to the syntax rules
 COPYRIGHT : (2018).
 -->
 
+<!-- package: the Crop2ML package this model belongs to, as a dotted
+     namespace, e.g. "STICS.ET". A model's provenance is its package, not
+     whichever composition happens to reference it, so it is stated here.
+     Optional, and the reading rule keeps every earlier package valid:
+     the package is @package when present, and otherwise the modelid with
+     its last dotted segment removed, which is what readers did before this
+     attribute existed. State it whenever the split would be ambiguous, which
+     is the case as soon as a package holds more than one composition or its
+     namespace has more than one segment. -->
 <!ELEMENT ModelComposition (Description,Inputs?,Outputs?,Initialization?, Algorithm?,Composition,Parametersets?,Testsets?)>
 <!ATTLIST ModelComposition
   name CDATA #REQUIRED
   id CDATA #REQUIRED
   timestep CDATA #IMPLIED
-  version CDATA #IMPLIED>
+  version CDATA #IMPLIED
+  package CDATA #IMPLIED>
 
 
 <!ELEMENT Description (Title,Authors,Institution,URI?,Reference?,ExtendedDescription, ShortDescription?)>
@@ -28,6 +38,24 @@ COPYRIGHT : (2018).
 
 <!ELEMENT Composition (Model+,Links)>
 
+<!-- A Model is a reference to a model unit or to another composition, taken
+     into this composition.
+
+     package states the provenance of the referenced model: the same notion
+     the referenced document declares about itself, repeated here by the
+     referrer so that the reference can be read without opening that
+     document. It is therefore a cache, and a reader holding the referenced
+     document should prefer what that document says.
+
+     package_name is the former spelling of the same attribute, and the two
+     are read alike: a reference that declares either one names the package
+     the referenced model is to be resolved from, and a reference that
+     declares neither names a model of this package, which a filename of the
+     form unit.<name>.xml already implies. Write package in new documents;
+     package_name is kept for documents written before it existed and is to
+     be dropped in a later version of this specification, leaving package as
+     the only spelling. Both are optional today, and package is expected to
+     become the one way a reference states where its model comes from. -->
 <!ELEMENT Model EMPTY>
 <!ATTLIST Model
   name CDATA #REQUIRED
@@ -35,6 +63,7 @@ COPYRIGHT : (2018).
   filename CDATA #REQUIRED
   displayx CDATA #IMPLIED
   displayy CDATA #IMPLIED
+  package CDATA #IMPLIED
   package_name CDATA #IMPLIED>
 
 <!ELEMENT Links (InputLink*,InternalLink*,OutputLink*)>
