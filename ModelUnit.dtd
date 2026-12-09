@@ -3,7 +3,7 @@ FILE : ModelUnit.dtd
 
 CREATED : 2018
 
-LAST MODIFIED : 2020
+LAST MODIFIED : 2026
 
 AUTHOR : Agricultural Models Exchange Initiative
 
@@ -15,12 +15,22 @@ DESCRIPTION : This document contains a DTD corresponding to the syntax rules
 COPYRIGHT : (2018).
 -->
 
+<!-- package: the Crop2ML package this model belongs to, as a dotted
+     namespace, e.g. "STICS.ET". A model's provenance is its package, not
+     whichever composition happens to reference it, so it is stated here.
+     Optional, and the reading rule keeps every earlier package valid:
+     the package is @package when present, and otherwise the modelid with
+     its last dotted segment removed, which is what readers did before this
+     attribute existed. State it whenever the split would be ambiguous, which
+     is the case as soon as a package holds more than one composition or its
+     namespace has more than one segment. -->
 <!ELEMENT ModelUnit (Description,Inputs,Outputs,Initialization?,Function*, Algorithm,Parametersets,Testsets)>
 <!ATTLIST ModelUnit
   name CDATA #REQUIRED
   modelid CDATA #REQUIRED
   timestep CDATA #IMPLIED
-  version CDATA #REQUIRED>
+  version CDATA #REQUIRED
+  package CDATA #IMPLIED>
 
 <!ELEMENT Description (Title,Authors,Institution,URI?,Reference?,ExtendedDescription, ShortDescription?)>
 <!ATTLIST Description>
